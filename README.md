@@ -2,9 +2,9 @@
 
 **Sistema de Préstamo y Control de Equipos Tecnológicos**
 
-Caso de Estudio 2 | Programa Análisis y Desarrollo de Software (ADSO 228118) | IV Trimestre | SENA CEET, Bogotá D.C.
+Caso de Estudio 2 \| Programa Análisis y Desarrollo de Software (ADSO 228118) \| IV Trimestre \| SENA CEET, Bogotá D.C.
 
-**Aprendiz:** Juan Diego Díaz Navas | **Ficha:** 3388486
+**Aprendiz:** Juan Diego Díaz Navas \| **Ficha:** 3388486
 
 ## Descripción
 
@@ -37,7 +37,7 @@ SIPRET-CEET/
 Base de datos `bd_prestamo_equipos`, con 6 tablas en tercera forma normal (3FN):
 
 | Tabla | Descripción |
-|---|---|
+| --- | --- |
 | `roles` | Roles del sistema (Administrador, Responsable de Almacén, Usuario) |
 | `usuarios` | Aprendices e instructores, con estado Activo o Sancionado |
 | `categorias_equipo` | Portátil, proyector, tableta, cámara, kit de red |
@@ -56,18 +56,27 @@ Base de datos `bd_prestamo_equipos`, con 6 tablas en tercera forma normal (3FN):
 
 1. Abre MySQL Workbench y conéctate como `root`.
 2. Ejecuta los scripts de `sql/` en este orden:
-   1. `01_estructura_ddl.sql`
-   2. `02_datos_y_consultas_dml.sql`
-   3. `03_roles_permisos.sql`
+    1. `01_estructura_ddl.sql`
+    2. `02_datos_y_consultas_dml.sql`
+    3. `03_roles_permisos.sql`
 3. Si ya existe la base de datos, elimínala antes con `DROP DATABASE bd_prestamo_equipos;`.
 
 ## Roles y permisos
 
 | Rol | Alcance |
-|---|---|
+| --- | --- |
 | Administrador | Gestiona inventario, categorías y usuarios; consulta reportes |
 | Responsable de Almacén | Registra préstamos y devoluciones; actualiza el estado de los equipos |
 | Usuario | Consulta el catálogo y registra solicitudes |
+
+| **Módulo (tabla)** | **Administrador** | **Responsable de Almacén** | **Usuario** |
+| --- | --- | --- | --- |
+| Roles (`roles`) | R | - | - |
+| Categorías (`categorias_equipo`) | C R U D | R | R |
+| Inventario (`equipos`) | C R U D | R U | R |
+| Usuarios (`usuarios`) | C R U D | R | - |
+| Préstamos (`prestamos`) | R | C R U | C R |
+| Detalle de préstamo (`detalle_prestamo`) | R | C R U | C R |
 
 Los usuarios de MySQL y sus privilegios (`CREATE USER` y `GRANT`) están en `sql/03_roles_permisos.sql`. Las contraseñas de ese script son solo de práctica.
 
