@@ -78,6 +78,14 @@ Base de datos `bd_prestamo_equipos`, con 6 tablas en tercera forma normal (3FN):
 | Préstamos (`prestamos`) | R | C R U | C R |
 | Detalle de préstamo (`detalle_prestamo`) | R | C R U | C R |
 
+C = Crear (INSERT) · 
+
+R = Leer (SELECT) · 
+
+U = Actualizar (UPDATE) · 
+
+D = Eliminar (DELETE) · - = sin acceso.
+
 Los usuarios de MySQL y sus privilegios (`CREATE USER` y `GRANT`) están en `sql/03_roles_permisos.sql`. Las contraseñas de ese script son solo de práctica.
 
 ## Control de versiones
